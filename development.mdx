@@ -1,94 +1,33 @@
 ---
-title: 'Development'
-description: 'Preview changes locally to update your docs'
+title: "Use the overlays"
+description: "See how Ink highlights sensitive text and what the actions do."
 ---
 
-<Info>
-  **Prerequisites**:
-  - Node.js version 19 or higher
-  - A docs repository with a `docs.json` file
-</Info>
-
-Follow these steps to install and run Mintlify on your operating system.
+Ink listens for the focused text field, maps character ranges to on-screen rectangles, and draws overlays in always-on-top, click-through windows. Once you have at least one policy selected, use these steps to see how it behaves.
 
 <Steps>
-<Step title="Install the Mintlify CLI">
-
-```bash
-npm i -g mint
-```
+<Step title="Keep Ink running">
+  - Open the app from `/Applications`; it launches the bundled helpers and stays resident.
+  - If you don’t see underlines, first confirm Accessibility + Screen Recording are granted, then make sure you have active policies selected.
 </Step>
 
-<Step title="Preview locally">
+<Step title="Type in any text field">
+  - Ink watches the focused field in native apps and browsers (via Accessibility).
+  - When GLiNER finds a match, it draws a subtle red wavy underline over the span.
+  - Move your caret near an underlined span to open the popup; use the `Previous`/`Next` controls if multiple hits are present.
+</Step>
 
-Navigate to your docs directory where your `docs.json` file is located, and run the following command:
+<Step title="Use the popup actions">
+  - **Censor** replaces the current hit with a placeholder like `[PERSON A]`.
+  - **Censor All** replaces every detected span in the focused field using the same label mapping.
+  - **Report** suppresses the snippet locally so the popup stops showing for that text.
+  - Placeholders are skipped by the detector, so reruns won’t re-flag them.
+</Step>
 
-```bash
-mint dev
-```
+<Step title="Keep working while things move">
+  - Overlays fade out while the host control moves or resizes, then snap back in when stable.
+  - If colors look off, enable Screen Recording so Ink can sample pixels when AX doesn’t expose foreground colors.
 
-A local preview of your documentation will be available at `http://localhost:3000`.
-
+  <Check>Open TextEdit, paste a paragraph with names/IDs, and confirm you see underlines and the popup actions.</Check>
 </Step>
 </Steps>
-
-## Custom ports
-
-By default, Mintlify uses port 3000. You can customize the port Mintlify runs on by using the `--port` flag. For example, to run Mintlify on port 3333, use this command:
-
-```bash
-mint dev --port 3333
-```
-
-If you attempt to run Mintlify on a port that's already in use, it will use the next available port:
-
-```md
-Port 3000 is already in use. Trying 3001 instead.
-```
-
-## Mintlify versions
-
-Please note that each CLI release is associated with a specific version of Mintlify. If your local preview does not align with the production version, please update the CLI:
-
-```bash
-npm mint update
-```
-
-## Validating links
-
-The CLI can assist with validating links in your documentation. To identify any broken links, use the following command:
-
-```bash
-mint broken-links
-```
-
-## Deployment
-
-If the deployment is successful, you should see the following:
-
-<Frame>
-  <img src="/images/checks-passed.png" alt="Screenshot of a deployment confirmation message that says All checks have passed." style={{ borderRadius: '0.5rem' }} />
-</Frame>
-
-## Code formatting
-
-We suggest using extensions on your IDE to recognize and format MDX. If you're a VSCode user, consider the [MDX VSCode extension](https://marketplace.visualstudio.com/items?itemName=unifiedjs.vscode-mdx) for syntax highlighting, and [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) for code formatting.
-
-## Troubleshooting
-
-<AccordionGroup>
-  <Accordion title='Error: Could not load the "sharp" module using the darwin-arm64 runtime'>
-
-    This may be due to an outdated version of node. Try the following:
-    1. Remove the currently-installed version of the CLI: `npm remove -g mint`
-    2. Upgrade to Node v19 or higher.
-    3. Reinstall the CLI: `npm i -g mint`
-  </Accordion>
-
-  <Accordion title="Issue: Encountering an unknown error">
-  
-    Solution: Go to the root of your device and delete the `~/.mintlify` folder. Then run `mint dev` again.
-  </Accordion>
-</AccordionGroup>
-
-Curious about what changed in the latest CLI version? Check out the [CLI changelog](https://www.npmjs.com/package/mintlify?activeTab=versions).
