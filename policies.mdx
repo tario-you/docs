@@ -1,20 +1,20 @@
 ---
 title: "Manage policies"
-description: "Choose curated compliance labels or add your own to drive GLiNER."
+description: "Pick the labels Ink should watch for, or add your own."
 ---
 
-Ink only calls the detector when you have at least one active label. Use the Compliance Library to pick what matters, then add your own policy lines if you need extra coverage.
+Ink only highlights text when at least one label is active. Choose from the built-in library or add custom entries that match your team’s rules.
 
 ## Select policies in the app
 
 <Steps>
 <Step title="Open the Compliance Library">
-  The main Ink window shows the library sidebar. Use the search bar to filter categories, policies, and entities.
+  The main Ink window shows the library sidebar. Use search to find categories, policies, or entities.
 </Step>
 
 <Step title="Toggle the curated library">
   - Categories ship for **Financial Services**, **Biotech & Healthcare**, and **Government & Defense** with policy/industry entity groups under each.
-  - Each row has a tri-state checkbox: select a category to include all policies/entities, or expand and choose only the rows you care about.
+  - Each row has a checkbox: select a category to include everything, or expand and pick only what you need.
 </Step>
 
 <Step title="Add or trim items">
@@ -22,19 +22,19 @@ Ink only calls the detector when you have at least one active label. Use the Com
   - Rename or remove rows inline to keep the library focused on your use case.
   - Use the **User defined** section to add ad-hoc entity names (toggle them on/off like any other row).
 
-  <Info>Selections sync immediately to the detector; you don’t need to restart the app after toggling.</Info>
+  <Info>Changes save automatically. You don’t need to restart the app.</Info>
 </Step>
 </Steps>
 
 ## Add policy lines manually
 
-- Policy text is persisted at `~/Library/Application Support/<bundle-id>/policy.txt` (fallback `enter3-policy/policy.txt`) and is seeded from `services/rewrite-proxy/policy.txt` on first run.
-- Add one label per line. Ink normalizes them to lowercase `snake_case`, trims empty rows, and dedupes before sending to GLiNER. Keep each label under ~48 characters for best results.
-- Restart Ink after editing the file manually so the policy store reloads it.
+- Add one label per line. Keep names short and clear (for example, `employee_id`, `passport_number`).
+- Use plain letters, numbers, or underscores; Ink cleans up extra punctuation automatically.
+- After editing the file directly, restart Ink so it reloads your updates.
 
-<Warning>Only edit the copied files under `~/Library/Application Support/<bundle-id>/`. If you change the bundled JSON/seed files in the app package, your edits will be overwritten on the next install.</Warning>
+<Warning>Edit the copied files in your Library folder, not inside the app bundle. Bundle contents get replaced on reinstall.</Warning>
 
 ## What Ink sends to GLiNER
 
-- A newline-delimited list of your selected labels (library selections + manual entries) is sent to the local helper at `http://127.0.0.1:8000/match`.
-- Entities that you censor become placeholders (`[LABEL A]`), and those placeholders are skipped on future runs so you don’t re-flag sanitized text.
+- Ink only sends your selected labels and the text you’re editing to its local analyzer—nothing leaves your device.
+- Entities you censor turn into placeholders (for example, `[LABEL A]`), and those placeholders won’t be flagged again.

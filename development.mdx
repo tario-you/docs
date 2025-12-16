@@ -1,20 +1,20 @@
 ---
 title: "Use the overlays"
-description: "See how Ink highlights sensitive text and what the actions do."
+description: "See how Ink highlights sensitive text and the quick actions you can take."
 ---
 
-Ink listens for the focused text field, maps character ranges to on-screen rectangles, and draws overlays in always-on-top, click-through windows. Once you have at least one policy selected, use these steps to see how it behaves.
+Ink follows your typing and adds gentle underlines when text matches your policies. Pick a policy, then try the steps below.
 
 <Steps>
 <Step title="Keep Ink running">
-  - Open the app from `/Applications`; it launches the bundled helpers and stays resident.
-  - If you don’t see underlines, first confirm Accessibility + Screen Recording are granted, then make sure you have active policies selected.
+  - Open the app from `/Applications`; it stays running so it can watch the focused field.
+  - If you don’t see underlines, check Accessibility + Screen Recording and make sure at least one policy is on.
 </Step>
 
 <Step title="Type in any text field">
-  - Ink watches the focused field in native apps and browsers (via Accessibility).
-  - When GLiNER finds a match, it draws a subtle red wavy underline over the span.
-  - Move your caret near an underlined span to open the popup; use the `Previous`/`Next` controls if multiple hits are present.
+  - Ink works in most native apps and browsers.
+  - Matches get a subtle red wavy underline.
+  - Move your caret near an underline to open the popup; use `Previous`/`Next` if there are multiple hits.
 </Step>
 
 <Step title="Use the popup actions">
@@ -25,8 +25,8 @@ Ink listens for the focused text field, maps character ranges to on-screen recta
 </Step>
 
 <Step title="Keep working while things move">
-  - Overlays fade out while the host control moves or resizes, then snap back in when stable.
-  - If colors look off, enable Screen Recording so Ink can sample pixels when AX doesn’t expose foreground colors.
+  - Overlays fade out while the text field moves or resizes, then snap back when it settles.
+  - If colors look off, make sure Screen Recording is enabled so Ink can match text color.
 
   <Check>Open TextEdit, paste a paragraph with names/IDs, and confirm you see underlines and the popup actions.</Check>
 </Step>

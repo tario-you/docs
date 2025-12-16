@@ -1,33 +1,33 @@
 ---
 title: "Install Ink"
-description: "Get the macOS app running with the bundled GLiNER helper."
+description: "Set up the macOS app and turn on the right permissions."
 ---
 
-Install the notarized Ink app, grant the required permissions, and keep the bundled helpers running so underlines appear anywhere you type.
+Install the notarized Ink app, grant the required permissions, and keep it running so underlines appear anywhere you type.
 
 <Steps>
 <Step title="Download Ink">
   - Grab the signed DMG: [Ink-0.0.1.dmg](https://ink-simple-storage-s3.s3.us-west-2.amazonaws.com/Ink-0.0.1.dmg)
-  - The image includes the macOS app plus the bundled helpers at `Contents/Resources/InkServices/`.
+  - It includes everything the app needs to run locally.
 
-  <Tip>No network access is required for GLiNER; the ONNX model runs locally in the helper.</Tip>
+  <Tip>Ink processes text on your device and doesn’t send it anywhere.</Tip>
 </Step>
 
 <Step title="Install and open the app">
   - Drag **Ink.app** into `/Applications`.
-  - Launch the app from `/Applications` (keep it running so the helpers stay up).
+  - Launch the app from `/Applications` and leave it running in the background.
 </Step>
 
 <Step title="Grant permissions on first launch">
   - Open **System Settings → Privacy & Security → Accessibility** and add Ink (drag the app icon into the list from the welcome view).
   - In **Privacy & Security → Screen Recording**, enable Ink so it can sample text colors when Accessibility doesn’t provide them.
-  - Restart the app after changing Screen Recording if overlays don’t appear.
+  - If overlays don’t show, restart the app after changing Screen Recording.
 
   <Warning>Ink can’t read or draw over other apps without both Accessibility and Screen Recording turned on.</Warning>
 </Step>
 
 <Step title="Verify the helpers">
-  - With Ink running, the GLiNER helper listens on port **8000**; the optional rewrite helper listens on **8002** (the UI is disabled).
-  - Type into any text field and look for subtle red underlines on policy matches. If nothing appears, confirm a policy is selected and that Accessibility is granted.
+  - Type into any text field and look for subtle red underlines on policy matches.
+  - If nothing appears, confirm Accessibility is granted and at least one policy is active.
 </Step>
 </Steps>

@@ -1,26 +1,26 @@
 ---
 title: "Ink overview"
-description: "macOS overlays that flag policy-sensitive text with a local GLiNER model."
+description: "See how Ink quietly keeps sensitive text in check on your Mac."
 ---
 
-Ink runs entirely on your Mac to spot sensitive text wherever you type. It reads the focused text field via Accessibility, sends the text plus your active policy labels to a bundled GLiNER helper, and draws subtle underlines with a popup so you can censor or dismiss spans without browser extensions.
+Ink runs locally on your Mac to spot sensitive text wherever you type. When it sees something that matches your chosen policies, it adds a gentle underline and a small popup so you can quickly hide or dismiss it—no browser extensions or cloud processing.
 
 <Info>
-Everything runs locally. The bundled GLiNER helper listens on port 8000, the optional rewrite helper on 8002 (the rewrite UI is disabled in this build).
+Your text stays on your device; Ink doesn’t send it to any remote service.
 </Info>
 
-## How Ink runs
+## How Ink helps
 
-- Uses Accessibility + Screen Recording to track text, caret position, colors, and geometry for overlays.
-- Starts `Contents/Resources/InkServices/gliner-server/gliner-server` automatically when the app launches; if it’s missing, GLiNER stays offline and no underlines appear.
-- Keeps policy labels locally: the app seeds `~/Library/Application Support/<bundle-id>/compliance_data.json` and `policy.txt` (from `services/rewrite-proxy/policy.txt`) and updates them as you select or add labels.
-- Draws wavy underlines over entity spans and shows a popup near the caret with `Censor`, `Censor All`, and `Report` actions. Censoring replaces text with placeholders like `[PERSON A]` so it won’t be flagged again.
+- Listens to the focused text field so you can keep working in any app.
+- Highlights policy hits with subtle wavy underlines.
+- Shows a popup near the caret with quick actions to censor or dismiss.
+- Keeps your policy list on-device and lets you add your own labels.
 
 ## Start using Ink
 
 <CardGroup cols={3}>
   <Card title="Install Ink" icon="download" href="/quickstart">
-    Download the notarized DMG and grant Accessibility + Screen Recording.
+    Download the app and grant the required permissions.
   </Card>
   <Card title="Use the overlays" icon="highlighter" href="/development">
     See how underlines, popups, and censor/report actions behave.
