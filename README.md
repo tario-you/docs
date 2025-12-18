@@ -2,7 +2,7 @@
 
 This repo hosts the Ink macOS app docs. It explains how to install the notarized app, grant Accessibility + Screen Recording, use overlays, and manage policies that drive the local analyzer.
 
-- Install: [Ink-0.0.1.dmg](https://ink-simple-storage-s3.s3.us-west-2.amazonaws.com/Ink-0.0.1.dmg)
+- Install: [Ink-0.0.2.dmg](https://ink-simple-storage-s3.s3.us-west-2.amazonaws.com/Ink-0.0.2.dmg)
 - Read: `index.mdx` (overview), `quickstart.mdx` (install), `development.mdx` (overlays/usage), `policies.mdx` (policy selection/custom labels)
 - Branding: see `docs.json`, `/logo`, and `favicon.svg`
 
